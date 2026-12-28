@@ -41,6 +41,7 @@ for (const [id, s] of Object.entries(STEPS)) {
   if (s.kind === "question") {
     checkItems(id, [...(s.notes ?? []), ...(s.signs?.items ?? []), ...(s.moreSigns?.items ?? []), ...(s.soonSigns?.items ?? [])])
   } else {
+    checkItems(`${id}/first`, s.first?.items ?? [])
     checkItems(`${id}/now`, s.now)
     checkItems(`${id}/after`, s.after)
     checkItems(`${id}/staff`, s.staff)

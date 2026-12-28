@@ -191,6 +191,8 @@ export interface Outcome {
   now: Item[]
   after: Item[]
   staff: Item[]
+  /** A check shown ahead of the steps, so the reader knows they are on the right screen. */
+  first?: { heading: string; items: Item[] }
   /** Show the panel on physical holds. */
   holds?: boolean
   /** Show the list of TBRI strategies. */
@@ -434,7 +436,7 @@ export const START_OPTIONS: Option[] = [
   { label: "Police, an arrest or a ticket", detail: "Police came to the home, or a child was arrested, charged or ticketed", to: "police", tone: "plain" },
   { label: "The home is not safe", detail: "Fire, flood, storm damage, other hazard", to: "home", tone: "plain" },
   { label: "Not sure what this is", detail: "Something is wrong and you cannot tell what", to: "unsure", tone: "plain" },
-  { label: "A restraint was used", detail: "What must happen next", to: "restraint", tone: "plain" },
+  { label: "A restraint was used", detail: "A child was held because of behavior. Not sure it counts? Start here", to: "restraint", tone: "plain" },
 ]
 
 /** The start screen is one decision. The danger button and the 911 bar sit above it. */
@@ -966,6 +968,17 @@ export const STEPS: Record<string, Step> = {
     title: "After a restraint",
     tone: "orange",
     contacts: ["rh", "911"],
+    first: {
+      heading: "First: was it a restraint?",
+      items: [
+        { text: "A restraint is: holding a child, or moving a child who is resisting, because of their behavior. That means a hold to stop hitting, fighting, self-harm, running away or a tantrum. Even a few seconds counts.", src: "FC-16.06, What Counts as a Restraint; TAC §749.43(53), (54), (71)" },
+        { text: "Not a restraint: keeping a child from a hazard. You caught a child stepping toward the street, or lifted a child away from a hot stove or water. The child was not upset or trying to hurt anyone, and you let go when the danger was over.", src: "FC-16.06, What Counts as a Restraint (Safeguarding); TAC §749.955(b)(3)" },
+        { text: "Not a restraint: the help a child needs in daily life. Holding hands, carrying, changing, bathing and buckling in a young child, or the help an older child's service plan describes.", src: "FC-16.06, What Counts as a Restraint (Ordinary Care); TAC §749.955(b)(4)" },
+        { text: "Not a restraint: blocking a blow or getting free of a grab, when you only broke contact and let the child go. Put it in the incident report all the same.", src: "FC-16.06, Protection of Self and Others" },
+        { text: "Not sure? Treat it as a restraint and follow the steps here. Tell the Case Specialist exactly what you did. Only the Program Director may decide it was not a restraint.", src: "FC-16.06, What Counts as a Restraint, part 4" },
+        { text: "If a child was hurt, report it, whichever kind of contact it was.", src: "FC-16.06, What Counts as a Restraint, part 5" },
+      ],
+    },
     now: [
       { text: "Check breathing, color and alertness. If anything is wrong, call 911.", src: "FC-16.06.1, During a Personal Restraint; FC-04.1 §3.4" },
       { text: "Watch the child for at least 15 minutes after letting go.", src: "FC-16.06.1, Immediately After the Restraint" },

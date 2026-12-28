@@ -77,7 +77,7 @@ What is happening? If you are not sure, pick the more serious one.
 - [ ] Police, an arrest or a ticket (Police came to the home, or a child was arrested, charged or ticketed) → `police`
 - [ ] The home is not safe (Fire, flood, storm damage, other hazard) → `home`
 - [ ] Not sure what this is (Something is wrong and you cannot tell what) → `unsure`
-- [ ] A restraint was used (What must happen next) → `restraint`
+- [ ] A restraint was used (A child was held because of behavior. Not sure it counts? Start here) → `restraint`
 
 ## `danger`: Call 911 now
 

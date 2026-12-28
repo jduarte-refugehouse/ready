@@ -483,16 +483,26 @@ export default function CrisisDecisionTool() {
   const renderOutcome = (o: Outcome) => {
     const staff = forChild(o.staff)
     const contacts = <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
+    // The check comes before the call list on a phone, and leads the steps on a wide screen.
+    const first = (show: string) =>
+      o.first && (
+        <section className={`rounded-lg border-2 border-[#5E3989] bg-purple-50 p-4 ${show}`}>
+          <h3 className="mb-3 text-xl font-semibold text-gray-900">{o.first.heading}</h3>
+          {list(o.first.items, false, true)}
+        </section>
+      )
     return (
       <div className="space-y-6 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
         <div className={`rounded-lg border-2 p-4 lg:sticky lg:top-20 ${TONES[o.tone].panel}`}>
           <h2 ref={heading} tabIndex={-1} className={`text-2xl font-bold outline-none ${TONES[o.tone].heading}`}>
             {o.title}
           </h2>
+          {first("mt-4 lg:hidden")}
           {!o.stepsFirst && contacts}
         </div>
 
         <div className="space-y-6">
+        {first("hidden lg:block")}
         <section>
           <h3 className="mb-3 text-xl font-semibold text-gray-900">{o.prevention ? "Reminders" : "Do this now"}</h3>
           {list(o.now, true)}
