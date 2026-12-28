@@ -20,6 +20,7 @@ Status: **preview, not yet in use.** Until Jeannie says it is in use, describe i
 8. **Usage counting is off.** `app/events.ts` records nothing and sends nothing. Do not switch it on, add analytics, or add any third-party script without Jeannie's decision.
 9. **Screen ids are permanent.** The keys of `STEPS` in `content.ts` are used in links people have been given and in any future counts. Add new ids; retire old ones; never rename or reuse one.
 10. **Plain language.** Short sentences, a middle-school reading level, sentence case. A caregiver may be reading this on a phone in a hard moment.
+11. **No dropdowns for fixed, limited choices.** Show the choices as buttons or a radio list (Jeannie's standing rule, 12/28/2026).
 
 ## The tool follows the policies, not the other way round
 

@@ -1768,7 +1768,7 @@ export const WALK = {
   behindHelp: "Your best guess is enough. Tick more than one if you are not sure.",
   level: "Where is the child right now?",
   tryTitle: "Try this",
-  tryHelp: "These fit what you ticked. Mark what you tried and whether it helped.",
+  tryHelp: "These fit what you ticked. Tap how each one went. Leave it blank if you did not try it.",
   notesTitle: "Your notes",
   notesHelp: "Nothing you enter is saved or sent. Copy or print it before you close this page. Leave out names.",
 }

@@ -14,7 +14,6 @@ import {
   START,
   STEPS,
   STRATEGIES,
-  STRATEGY_RESULTS,
   TALK,
   TIPS,
   TRIGGERS,
@@ -28,6 +27,7 @@ import {
   type Question,
   type Tone,
 } from "./content"
+import { ResultPicker } from "./result-picker"
 import { record } from "./events"
 
 // Full class names, never built from strings: Tailwind drops classes it cannot see.
@@ -304,24 +304,18 @@ export default function CrisisDecisionTool() {
             {g.items.map((s) => (
               <li key={s} className="flex flex-wrap items-center justify-between gap-2 rounded border border-gray-300 bg-white px-3 py-2">
                 <span className="text-base text-gray-900">{s}</span>
-                <select
-                  aria-label={`Result: ${s}`}
-                  className={`min-h-11 rounded border border-gray-500 bg-white px-2 text-base text-gray-900 ${FOCUS}`}
-                  value={notes.tried[s] ?? ""}
-                  onChange={(e) =>
+                <ResultPicker
+                  name={s}
+                  value={notes.tried[s]}
+                  onChange={(v) =>
                     setNotes((n) => {
                       const tried = { ...n.tried }
-                      if (e.target.value) tried[s] = e.target.value
+                      if (v) tried[s] = v
                       else delete tried[s]
                       return { ...n, tried }
                     })
                   }
-                >
-                  <option value="">Not tried</option>
-                  {STRATEGY_RESULTS.map((r) => (
-                    <option key={r}>{r}</option>
-                  ))}
-                </select>
+                />
               </li>
             ))}
           </ul>
@@ -394,30 +388,35 @@ export default function CrisisDecisionTool() {
         </span>
       </summary>
       <div className="mt-3">
-                <label htmlFor="package" className="block text-lg font-semibold text-gray-900">
-                  Service package
-                </label>
-                <p id="package-help" className="mb-2 text-base text-gray-700">
-                  Adds the steps for that package. You can set this at any time.
-                </p>
-                <select
-                  id="package"
-                  aria-describedby="package-help"
-                  className={`min-h-12 w-full rounded-lg border-2 border-gray-500 bg-white px-3 text-lg text-gray-900 ${FOCUS}`}
-                  value={pkg ?? ""}
-                  onChange={(e) => {
-                    record({ type: "package", screen: here(), pkg: e.target.value || null })
-                    setPkg((e.target.value || null) as PackageChoice | null)
-                  }}
-                >
-                  <option value="">Choose a package</option>
-                  {PACKAGES.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label}
-                      {p.detail ? ` (${p.detail})` : ""}
-                    </option>
-                  ))}
-                </select>
+                <fieldset>
+                  <legend className="block text-lg font-semibold text-gray-900">Service package</legend>
+                  <p className="mb-2 text-base text-gray-700">Adds the steps for that package. You can set this at any time.</p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {[{ id: "", label: "Not chosen", detail: "" }, ...PACKAGES].map((p) => (
+                      <label
+                        key={p.id || "none"}
+                        className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border-2 p-3 ${
+                          (pkg ?? "") === p.id ? "border-[#5E3989] bg-purple-50" : "border-gray-300 bg-white"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="package"
+                          className="mt-1 h-5 w-5 shrink-0 accent-[#5E3989]"
+                          checked={(pkg ?? "") === p.id}
+                          onChange={() => {
+                            record({ type: "package", screen: here(), pkg: p.id || null })
+                            setPkg((p.id || null) as PackageChoice | null)
+                          }}
+                        />
+                        <span className="text-base text-gray-900">
+                          <span className="font-semibold">{p.label}</span>
+                          {p.detail ? <span className="block text-gray-700">{p.detail}</span> : null}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
                 <label className="mt-3 flex min-h-12 items-start gap-3 text-lg text-gray-900">
                   <input
                     type="checkbox"
@@ -511,7 +510,7 @@ export default function CrisisDecisionTool() {
         {o.strategies && o.strategiesOpen && (
           <section className="rounded-lg border-2 border-green-700 bg-green-50 p-4">
             <h3 className="text-xl font-semibold text-gray-900">TBRI® strategies to try</h3>
-            <p className="mb-3 mt-1 text-base text-gray-800">Mark what you tried and whether it helped. It goes into your summary.</p>
+            <p className="mb-3 mt-1 text-base text-gray-800">Tap how each one went. Leave it blank if you did not try it. It goes into your summary.</p>
             {strategyPicker(o.strategyGroups)}
           </section>
         )}

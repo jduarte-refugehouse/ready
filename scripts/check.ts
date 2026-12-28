@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 // Walks every path of the Crisis Prevention and Decision Tool for every package.
 // Run:  npx tsx scripts/check.ts
 // Fails on a dead link, an unreachable screen, a missing source, or retired wording.
@@ -88,6 +89,11 @@ const walk = (id: string, visited: string[]) => {
   for (const o of s.kind === "question" ? s.options : s.next ?? []) walk(o.to, [...visited, id])
 }
 for (const s of ["danger", ...START.map((o) => o.to)]) walk(s, [])
+
+// No dropdowns for fixed, limited choices (Jeannie's standing rule, 12/28/2026).
+for (const f of ["app/page.tsx", "app/walk/page.tsx", "app/sheet/page.tsx", "app/result-picker.tsx"]) {
+  if (/<select[\s>]/.test(readFileSync(f, "utf8"))) fail(`${f}: uses a dropdown. Show the choices as buttons or a radio list.`)
+}
 
 if (errors.length) {
   console.error(errors.join("\n"))
