@@ -178,6 +178,8 @@ export interface Question {
   /** Shown closed: signs that need prompt care but not always an ambulance. */
   soonSigns?: { heading: string; items: Item[] }
   notes?: Item[]
+  /** Lead the choices with the guided walkthrough. */
+  walk?: boolean
   options: Option[]
 }
 
@@ -189,6 +191,8 @@ export interface Outcome {
   now: Item[]
   after: Item[]
   staff: Item[]
+  /** A check shown ahead of the steps, so the reader knows they are on the right screen. */
+  first?: { heading: string; items: Item[] }
   /** Show the panel on physical holds. */
   holds?: boolean
   /** Show the list of TBRI strategies. */
@@ -432,10 +436,24 @@ export const START_OPTIONS: Option[] = [
   { label: "Police, an arrest or a ticket", detail: "Police came to the home, or a child was arrested, charged or ticketed", to: "police", tone: "plain" },
   { label: "The home is not safe", detail: "Fire, flood, storm damage, other hazard", to: "home", tone: "plain" },
   { label: "Not sure what this is", detail: "Something is wrong and you cannot tell what", to: "unsure", tone: "plain" },
-  { label: "A restraint was used", detail: "What must happen next", to: "restraint", tone: "plain" },
+  { label: "A restraint was used", detail: "A child was held because of behavior. Not sure it counts? Start here", to: "restraint", tone: "plain" },
+]
+
+/** The start screen is one decision. The danger button and the 911 bar sit above it. */
+export const START: Option[] = [
+  { label: "Stay ready", detail: "Strategies and planning, for any day", to: "stayReady", tone: "green" },
+  { label: "Respond now", detail: "Something is happening now", to: "respondNow", tone: "orange" },
 ]
 
 export const STEPS: Record<string, Step> = {
+  // ---- The two halves ---------------------------------------------------------
+  stayReady: { kind: "question", title: "Stay ready", intro: PREVENT.intro, walk: true, options: PREVENT_OPTIONS },
+  respondNow: {
+    kind: "question",
+    title: "Respond now",
+    intro: "What is happening? If you are not sure, pick the more serious one.",
+    options: START_OPTIONS,
+  },
   // ---- Danger now -----------------------------------------------------------
   danger: {
     kind: "outcome",
@@ -950,6 +968,17 @@ export const STEPS: Record<string, Step> = {
     title: "After a restraint",
     tone: "orange",
     contacts: ["rh", "911"],
+    first: {
+      heading: "First: was it a restraint?",
+      items: [
+        { text: "A restraint is: holding a child, or moving a child who is resisting, because of their behavior. That means a hold to stop hitting, fighting, self-harm, running away or a tantrum. Even a few seconds counts.", src: "FC-16.06, What Counts as a Restraint; TAC §749.43(53), (54), (71)" },
+        { text: "Not a restraint: keeping a child from a hazard. You caught a child stepping toward the street, or lifted a child away from a hot stove or water. The child was not upset or trying to hurt anyone, and you let go when the danger was over.", src: "FC-16.06, What Counts as a Restraint (Safeguarding); TAC §749.955(b)(3)" },
+        { text: "Not a restraint: the help a child needs in daily life. Holding hands, carrying, changing, bathing and buckling in a young child, or the help an older child's service plan describes.", src: "FC-16.06, What Counts as a Restraint (Ordinary Care); TAC §749.955(b)(4)" },
+        { text: "Not a restraint: blocking a blow or getting free of a grab, when you only broke contact and let the child go. Put it in the incident report all the same.", src: "FC-16.06, Protection of Self and Others" },
+        { text: "Not sure? Treat it as a restraint and follow the steps here. Tell the Case Specialist exactly what you did. Only the Program Director may decide it was not a restraint.", src: "FC-16.06, What Counts as a Restraint, part 4" },
+        { text: "If a child was hurt, report it, whichever kind of contact it was.", src: "FC-16.06, What Counts as a Restraint, part 5" },
+      ],
+    },
     now: [
       { text: "Check breathing, color and alertness. If anything is wrong, call 911.", src: "FC-16.06.1, During a Personal Restraint; FC-04.1 §3.4" },
       { text: "Watch the child for at least 15 minutes after letting go.", src: "FC-16.06.1, Immediately After the Restraint" },
@@ -1719,6 +1748,77 @@ export const STRATEGY_RESULTS = ["Helped", "No change", "Made it worse"] as cons
 
 export const TRIGGERS = ["Sensory overload", "Transition or change", "Hunger, tired, sick or in pain", "Fear", "Loss of control", "Trauma reminder or anniversary", "Conflict with another child", "Limit or correction", "Visit, court or phone call"]
 export const SIGNS = ["Breathing changed", "Face changed", "Body tense", "Voice changed", "Pulled away", "More stimming", "Avoided eye contact"]
+
+// ---------------------------------------------------------------------------
+// The guided walkthrough (/walk): notice, look behind it, try, note.
+// Every suggestion is fixed here in advance and carries its source. What the
+// caregiver ticks decides which of these lines show; nothing is generated.
+// Jeannie, 12/28/2026: the notes content "seems buried"; she asked for "some
+// kind of wizard or guided walkthrough."
+// ---------------------------------------------------------------------------
+
+export const WALK = {
+  label: "Walk me through it",
+  detail: "A few questions, then what to try. It ends with notes you can keep.",
+  title: "Guided walkthrough",
+  safety: "Is anyone in danger right now?",
+  notice: "What are you noticing?",
+  noticeHelp: "Tick anything you see. Small changes count.",
+  behind: "What may be behind it?",
+  behindHelp: "Your best guess is enough. Tick more than one if you are not sure.",
+  level: "Where is the child right now?",
+  tryTitle: "Try this",
+  tryHelp: "These fit what you ticked. Mark what you tried and whether it helped.",
+  notesTitle: "Your notes",
+  notesHelp: "Nothing you enter is saved or sent. Copy or print it before you close this page. Leave out names.",
+}
+
+/** Shown on the "Try this" step whatever was ticked. */
+export const WALK_ALWAYS: Item[] = [
+  STEADY,
+  { text: "Connect before you correct: get close, get on the child's level, and use a warm voice.", src: "TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1" },
+  SEE_ASK,
+]
+
+/** What to try for each possible cause. The keys are the entries of TRIGGERS. */
+export const TRIGGER_HELP: Record<string, Item[]> = {
+  "Sensory overload": [
+    { text: "Cut the noise, the light and the crowding. Say less.", src: "TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1" },
+    { text: "Offer something to hold, some movement, or a quiet spot.", src: "TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1" },
+  ],
+  "Transition or change": [
+    { text: "Say what is coming, and when. Then give a second warning.", src: "TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1" },
+    { text: "Keep the rest of the routine the same.", src: "TBRI Training Curriculum, Empowering Principles" },
+  ],
+  "Hunger, tired, sick or in pain": [
+    { text: "Offer food and water now, and let the child rest.", src: "TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1" },
+    { text: "Look for pain or illness. If the child seems sick or hurt, go to the Medical choice.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
+  ],
+  Fear: [
+    { text: "Make what happens next predictable. Say it in a calm voice.", src: "TBRI Training Curriculum, Empowering Principles" },
+    { text: "Give room. Do not corner the child.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
+  ],
+  "Loss of control": [
+    { text: "Offer two choices you can live with, so the child has a say.", src: "TBRI Training Curriculum, Correcting Principles; Crisis Training Curriculum, Module 1" },
+    { text: "Listen before you direct, and look for a compromise.", src: "TBRI Training Curriculum, Correcting Principles" },
+  ],
+  "Trauma reminder or anniversary": [
+    { text: "Stay close and keep your voice soft. The child may not know why this is hard.", src: "TBRI Training Curriculum, Connecting Principles" },
+    { text: "Tell the Case Specialist. A known date or reminder belongs in the child's plan.", src: "FC-04.1 §1.2" },
+  ],
+  "Conflict with another child": [
+    { text: "Move the children apart, calmly, and keep both in sight.", src: "FC-04.1 §3.2; TAC §749.955(b)(2)" },
+    { text: "Connect with each child before you sort out what happened.", src: "TBRI Training Curriculum, Connecting Principles" },
+  ],
+  "Limit or correction": [
+    { text: "Check the need first. Then offer a compromise or a re-do.", src: "TBRI Training Curriculum, Correcting Principles" },
+    { text: "Correct the behavior, not the child. When it is done, it is done.", src: "TBRI Training Curriculum, Correcting Principles" },
+  ],
+  "Visit, court or phone call": [
+    { text: "Stay near and listen. Do not press for details.", src: "TBRI Training Curriculum, Connecting Principles" },
+    { text: "Tell the Case Specialist how the child was before and after.", src: "FC-04.1 §1.2, §7.1" },
+  ],
+}
 
 export const TIPS: { title: string; items: string[] }[] = [
   { title: "When the child is angry", items: ["Look for the fear or the loss of control underneath", "Take it seriously. Do not argue the facts", "Follow their lead before you try to lead"] },

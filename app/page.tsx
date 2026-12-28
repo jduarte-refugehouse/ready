@@ -4,23 +4,21 @@ import { useEffect, useRef, useState } from "react"
 import { AlertTriangle, ArrowLeft, ChevronRight, ClipboardCopy, FileText, Link2, MessageSquare, Phone, Printer, RotateCcw, Shield } from "lucide-react"
 import {
   BABY,
-  CRISIS,
   MORE,
-  PREVENT,
-  PREVENT_OPTIONS,
   RESOURCES,
   CONTACTS,
   FOLLOWS,
   HOLDS,
   PACKAGES,
   SIGNS,
-  START_OPTIONS,
+  START,
   STEPS,
   STRATEGIES,
   STRATEGY_RESULTS,
   TALK,
   TIPS,
   TRIGGERS,
+  WALK,
   type ContactId,
   type Item,
   type Option,
@@ -445,7 +443,19 @@ export default function CrisisDecisionTool() {
         {q.title}
       </h2>
       {q.intro && <p className="text-base text-gray-800">{q.intro}</p>}
-      <div className="space-y-3">{q.options.map(optionButton)}</div>
+      {q.walk && (
+        <a
+          href="/walk"
+          className={`flex w-full items-center justify-between gap-3 rounded-lg bg-[#5E3989] p-4 text-left text-white hover:bg-[#4c2e70] ${FOCUS}`}
+        >
+          <span>
+            <span className="block text-xl font-bold">{WALK.label}</span>
+            <span className="mt-0.5 block text-base">{WALK.detail}</span>
+          </span>
+          <ChevronRight className="shrink-0" aria-hidden="true" />
+        </a>
+      )}
+      <div className="grid gap-3 md:grid-cols-2">{q.options.map(optionButton)}</div>
       {q.notes && <div className="rounded-lg border-l-4 border-[#5E3989] bg-purple-50 p-4">{list(q.notes)}</div>}
       {q.signs && (
         <div className="rounded-lg border-l-4 border-red-700 bg-red-50 p-4">
@@ -473,16 +483,26 @@ export default function CrisisDecisionTool() {
   const renderOutcome = (o: Outcome) => {
     const staff = forChild(o.staff)
     const contacts = <ul className="mt-4 space-y-3">{o.contacts.map((c, i) => contactCard(c, i === 0))}</ul>
+    // The check comes before the call list on a phone, and leads the steps on a wide screen.
+    const first = (show: string) =>
+      o.first && (
+        <section className={`rounded-lg border-2 border-[#5E3989] bg-purple-50 p-4 ${show}`}>
+          <h3 className="mb-3 text-xl font-semibold text-gray-900">{o.first.heading}</h3>
+          {list(o.first.items, false, true)}
+        </section>
+      )
     return (
       <div className="space-y-6 lg:grid lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
         <div className={`rounded-lg border-2 p-4 lg:sticky lg:top-20 ${TONES[o.tone].panel}`}>
           <h2 ref={heading} tabIndex={-1} className={`text-2xl font-bold outline-none ${TONES[o.tone].heading}`}>
             {o.title}
           </h2>
+          {first("mt-4 lg:hidden")}
           {!o.stepsFirst && contacts}
         </div>
 
         <div className="space-y-6">
+        {first("hidden lg:block")}
         <section>
           <h3 className="mb-3 text-xl font-semibold text-gray-900">{o.prevention ? "Reminders" : "Do this now"}</h3>
           {list(o.now, true)}
@@ -591,20 +611,29 @@ export default function CrisisDecisionTool() {
                 <ChevronRight aria-hidden="true" />
               </button>
 
-              {talkPanel()}
-
-              <section className="rounded-lg border-2 border-green-700 bg-white p-4">
-                <h2 ref={heading} tabIndex={-1} className="text-xl font-semibold text-gray-900 outline-none">
-                  {PREVENT.title}
+              <div>
+                <h2 ref={heading} tabIndex={-1} className="mb-3 text-xl font-semibold text-gray-900 outline-none">
+                  Where are you right now?
                 </h2>
-                <p className="mb-3 mt-1 text-base text-gray-800">{PREVENT.intro}</p>
-                <div className="grid gap-3 md:grid-cols-2">{PREVENT_OPTIONS.map(optionButton)}</div>
-              </section>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {START.map((o) => (
+                    <button
+                      key={o.to}
+                      type="button"
+                      onClick={() => go(o)}
+                      className={`flex min-h-28 w-full items-center justify-between gap-3 rounded-lg border-2 p-5 text-left text-gray-900 transition-colors ${TONES[o.tone].option} ${FOCUS}`}
+                    >
+                      <span>
+                        <span className="block text-2xl font-bold">{o.label}</span>
+                        <span className="mt-1 block text-lg text-gray-800">{o.detail}</span>
+                      </span>
+                      <ChevronRight className="shrink-0" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-              <section>
-                <h2 className="mb-3 text-xl font-semibold text-gray-900">{CRISIS.title}</h2>
-                <div className="grid gap-3 md:grid-cols-2">{START_OPTIONS.map(optionButton)}</div>
-              </section>
+              {talkPanel()}
 
               {childPanel()}
 

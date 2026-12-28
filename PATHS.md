@@ -8,23 +8,25 @@ A name in brackets means the line shows only for that package.
 ## Start
 
 - Someone is in danger right now → `danger`
-- Strategies and reminders: Build connection every day → `tbriConnect`
-- Strategies and reminders: A hard moment is coming → `tbriPrepare`
-- Strategies and reminders: I see it building → `level12`
-- Strategies and reminders: The child will not do what I ask → `tbriCorrect`
-- Strategies and reminders: After a hard moment → `tbriRepair`
-- Strategies and reminders: I am worn down myself → `tbriCaregiver`
-- Medical → `medical`
-- Behavior → `behavior`
-- Suicide, self-harm or mental health → `mental`
-- Alcohol or drugs → `substance`
-- The child is leaving, or says they will run → `leaving`
-- Missing or ran away → `missing`
-- Abuse, neglect or trafficking → `harm`
-- Police, an arrest or a ticket → `police`
-- The home is not safe → `home`
-- Not sure what this is → `unsure`
-- A restraint was used → `restraint`
+- **Stay ready** (Strategies and planning, for any day) → `stayReady`
+- **Respond now** (Something is happening now) → `respondNow`
+- Stay ready: Build connection every day → `tbriConnect`
+- Stay ready: A hard moment is coming → `tbriPrepare`
+- Stay ready: I see it building → `level12`
+- Stay ready: The child will not do what I ask → `tbriCorrect`
+- Stay ready: After a hard moment → `tbriRepair`
+- Stay ready: I am worn down myself → `tbriCaregiver`
+- Respond now: Medical → `medical`
+- Respond now: Behavior → `behavior`
+- Respond now: Suicide, self-harm or mental health → `mental`
+- Respond now: Alcohol or drugs → `substance`
+- Respond now: The child is leaving, or says they will run → `leaving`
+- Respond now: Missing or ran away → `missing`
+- Respond now: Abuse, neglect or trafficking → `harm`
+- Respond now: Police, an arrest or a ticket → `police`
+- Respond now: The home is not safe → `home`
+- Respond now: Not sure what this is → `unsure`
+- Respond now: A restraint was used → `restraint`
 
 ## On the start screen and every question screen
 
@@ -49,6 +51,33 @@ Refuge House staff: if you are helping a caregiver by phone, read each question 
   _FC-SIR-01.1, Mandatory Direct Reporting_
 - Poison Help: 1-800-222-1222  
   _National Capital Poison Center, Get Help for a Poisoning_
+
+## `stayReady`: Stay ready
+
+For any day. You do not need a crisis to use this.
+
+- [ ] Build connection every day (Small things that make hard moments rarer) → `tbriConnect`
+- [ ] A hard moment is coming (A visit, court, an appointment, a change, bedtime, a known trigger) → `tbriPrepare`
+- [ ] I see it building (Early signs. Nothing is wrong yet) → `level12`
+- [ ] The child will not do what I ask (Refusing, arguing or pushing limits. No one is in danger) → `tbriCorrect`
+- [ ] After a hard moment (Repairing, and planning for next time) → `tbriRepair`
+- [ ] I am worn down myself (Reminders for the caregiver) → `tbriCaregiver`
+
+## `respondNow`: Respond now
+
+What is happening? If you are not sure, pick the more serious one.
+
+- [ ] Medical (Injury, illness, seizure, medicine question) → `medical`
+- [ ] Behavior (Child is upset, escalating, or aggressive) → `behavior`
+- [ ] Suicide, self-harm or mental health (Wanting to die, self-harm, seeing or hearing things, panic) → `mental`
+- [ ] Alcohol or drugs (Overdose, withdrawal, intoxication, relapse) → `substance`
+- [ ] The child is leaving, or says they will run (Heading for the door, packing, or threatening to go) → `leaving`
+- [ ] Missing or ran away (Child is not where they should be) → `missing`
+- [ ] Abuse, neglect or trafficking (Something you saw, heard, or were told) → `harm`
+- [ ] Police, an arrest or a ticket (Police came to the home, or a child was arrested, charged or ticketed) → `police`
+- [ ] The home is not safe (Fire, flood, storm damage, other hazard) → `home`
+- [ ] Not sure what this is (Something is wrong and you cannot tell what) → `unsure`
+- [ ] A restraint was used (A child was held because of behavior. Not sure it counts? Start here) → `restraint`
 
 ## `danger`: Call 911 now
 
@@ -2072,3 +2101,77 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _Refuge House decision, 12/28/2026; FC-16.06 revision pending_
 - Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner. **[IDD/Autism]**  
   _Crisis Training Curriculum 2B-4_
+
+## Guided walkthrough (/walk)
+
+**Always shown on the Try this step**
+
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
+- Connect before you correct: get close, get on the child's level, and use a warm voice.  
+  _TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1_
+- Say what you see and ask what they are feeling: "You got quiet. Are you worried?" Ask what it is about, not why. Say it back to check you understood.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+
+**If ticked: Sensory overload**
+
+- Cut the noise, the light and the crowding. Say less.  
+  _TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1_
+- Offer something to hold, some movement, or a quiet spot.  
+  _TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1_
+
+**If ticked: Transition or change**
+
+- Say what is coming, and when. Then give a second warning.  
+  _TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1_
+- Keep the rest of the routine the same.  
+  _TBRI Training Curriculum, Empowering Principles_
+
+**If ticked: Hunger, tired, sick or in pain**
+
+- Offer food and water now, and let the child rest.  
+  _TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1_
+- Look for pain or illness. If the child seems sick or hurt, go to the Medical choice.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+
+**If ticked: Fear**
+
+- Make what happens next predictable. Say it in a calm voice.  
+  _TBRI Training Curriculum, Empowering Principles_
+- Give room. Do not corner the child.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+
+**If ticked: Loss of control**
+
+- Offer two choices you can live with, so the child has a say.  
+  _TBRI Training Curriculum, Correcting Principles; Crisis Training Curriculum, Module 1_
+- Listen before you direct, and look for a compromise.  
+  _TBRI Training Curriculum, Correcting Principles_
+
+**If ticked: Trauma reminder or anniversary**
+
+- Stay close and keep your voice soft. The child may not know why this is hard.  
+  _TBRI Training Curriculum, Connecting Principles_
+- Tell the Case Specialist. A known date or reminder belongs in the child's plan.  
+  _FC-04.1 §1.2_
+
+**If ticked: Conflict with another child**
+
+- Move the children apart, calmly, and keep both in sight.  
+  _FC-04.1 §3.2; TAC §749.955(b)(2)_
+- Connect with each child before you sort out what happened.  
+  _TBRI Training Curriculum, Connecting Principles_
+
+**If ticked: Limit or correction**
+
+- Check the need first. Then offer a compromise or a re-do.  
+  _TBRI Training Curriculum, Correcting Principles_
+- Correct the behavior, not the child. When it is done, it is done.  
+  _TBRI Training Curriculum, Correcting Principles_
+
+**If ticked: Visit, court or phone call**
+
+- Stay near and listen. Do not press for details.  
+  _TBRI Training Curriculum, Connecting Principles_
+- Tell the Case Specialist how the child was before and after.  
+  _FC-04.1 §1.2, §7.1_
