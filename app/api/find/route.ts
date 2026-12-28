@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 80,
+        max_tokens: 600,
         temperature: 0,
         // Only providers that agree to keep nothing. Do not remove without Jeannie's decision.
         providerOptions: { gateway: { zeroDataRetention: true } },
@@ -80,6 +80,8 @@ export async function POST(request: Request) {
     const text: string = data?.choices?.[0]?.message?.content ?? ""
     const json = text.match(/\{[\s\S]*\}/)
     const ids = json ? JSON.parse(json[0])?.screens : []
+    // Shape only, never the words: helps tell an empty answer from "nothing fits".
+    if (!json) console.error("find: no list in the answer", data?.choices?.[0]?.finish_reason, text.length)
     return Response.json({ ok: true, screens: pick(ids, q) })
   } catch {
     return Response.json({ ok: false, why: "error", screens: pick([], q) })
