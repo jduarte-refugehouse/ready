@@ -97,7 +97,7 @@ export function Find({ onPick, onDanger }: { onPick: (f: Found) => void; onDange
             </>
           )}
           {message && <p className="text-base text-gray-900">{message}</p>}
-          {screens && (
+          {screens && !screens.some((f) => f.id === "danger") && (
             <button type="button" onClick={onDanger} className={`w-full rounded-lg bg-red-700 p-3 text-left text-lg font-bold text-white hover:bg-red-800 ${FOCUS}`}>
               Someone is in danger right now
             </button>
