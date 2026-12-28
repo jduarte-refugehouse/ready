@@ -27,6 +27,26 @@ Rules:
 Screens (id | kind | title | how it is reached):
 `
 
+// A guard on cost and misuse. It is kept in memory, so it is a brake, not a meter:
+// it resets when the server restarts. The real cap is the AI Gateway budget in Vercel.
+const PER_PERSON_PER_MINUTE = 6
+const EVERYONE_PER_HOUR = 300
+const recent = new Map<string, number[]>()
+let hour = { start: 0, count: 0 }
+
+function tooMany(who: string): boolean {
+  const now = Date.now()
+  if (now - hour.start > 3_600_000) hour = { start: now, count: 0 }
+  if (hour.count >= EVERYONE_PER_HOUR) return true
+  const mine = (recent.get(who) ?? []).filter((t) => now - t < 60_000)
+  if (mine.length >= PER_PERSON_PER_MINUTE) return true
+  mine.push(now)
+  recent.set(who, mine)
+  if (recent.size > 5000) recent.clear()
+  hour.count++
+  return false
+}
+
 function pick(ids: unknown, q: string): Found[] {
   const out: Found[] = []
   const push = (id: unknown) => {
@@ -48,6 +68,10 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, screens: [] }, { status: 400 })
   }
   if (q.length < 3) return Response.json({ ok: false, screens: [] }, { status: 400 })
+
+  // The address is used only to count requests for one minute. It is not logged or stored.
+  const who = (request.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim()
+  if (tooMany(who)) return Response.json({ ok: false, why: "busy", screens: pick([], q) }, { status: 429 })
 
   const key = request.headers.get("x-vercel-oidc-token") ?? process.env.AI_GATEWAY_API_KEY ?? process.env.VERCEL_OIDC_TOKEN
   // With no AI service, the danger words still work.
@@ -77,6 +101,9 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, why: `service-${res.status}`, screens: pick([], q) })
     }
     const data = await res.json()
+    // Confirms, once per answer, that the keep-nothing setting was honored. A flag only.
+    const kept = JSON.stringify(data).includes('"enabledZeroDataRetention":true')
+    if (!kept) console.warn("find: zero data retention was not confirmed in the answer")
     const text: string = data?.choices?.[0]?.message?.content ?? ""
     const json = text.match(/\{[\s\S]*\}/)
     const ids = json ? JSON.parse(json[0])?.screens : []

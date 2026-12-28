@@ -5,6 +5,8 @@ import { PREVENT_OPTIONS, START_OPTIONS, STEPS, type Tone } from "./content"
 export interface Found {
   id: string
   title: string
+  /** A second line, when the title alone would be unclear. */
+  detail?: string
   tone: Tone
 }
 
@@ -15,7 +17,11 @@ export const DANGER_WORDS =
 export function found(id: string): Found | null {
   const s = STEPS[id]
   if (!s) return null
-  return { id, title: s.title, tone: s.kind === "outcome" ? s.tone : "plain" }
+  if (s.kind === "outcome") return { id, title: s.title, tone: s.tone }
+  // A question's title ("What are you seeing?") says little on its own, so a question
+  // reached from the first choices is shown by that choice's own words.
+  const o = [...START_OPTIONS, ...PREVENT_OPTIONS].find((x) => x.to === id)
+  return o ? { id, title: o.label, detail: o.detail, tone: "plain" } : { id, title: s.title, tone: "plain" }
 }
 
 /** One line per screen: its id, its title, and every choice label that leads to it. */

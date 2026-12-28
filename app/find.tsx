@@ -17,6 +17,7 @@ export const FIND = {
   button: "Find the screen",
   none: "No screen was found for that. Choose Stay ready or Respond now, or talk to a person.",
   down: "The helper is not available right now. Choose Stay ready or Respond now, or talk to a person.",
+  busy: "The helper has been used a lot in the last few minutes. Choose Stay ready or Respond now, or talk to a person.",
   results: "These may fit. If you are not sure, pick the more serious one.",
 }
 
@@ -36,7 +37,7 @@ export function Find({ onPick, onDanger }: { onPick: (f: Found) => void; onDange
       const data = (await res.json()) as { ok: boolean; why?: string; screens: Found[] }
       if (data.why) console.warn("Describe it:", data.why)
       setScreens(data.screens ?? [])
-      if (!data.screens?.length) setMessage(data.ok ? FIND.none : FIND.down)
+      if (!data.screens?.length) setMessage(data.ok ? FIND.none : data.why === "busy" ? FIND.busy : FIND.down)
     } catch {
       setScreens([])
       setMessage(FIND.down)
@@ -91,7 +92,10 @@ export function Find({ onPick, onDanger }: { onPick: (f: Found) => void; onDange
                     f.tone === "red" ? "border-red-700 bg-red-50" : "border-gray-300 bg-white hover:border-[#5E3989] hover:bg-purple-50"
                   } ${FOCUS}`}
                 >
-                  {f.title}
+                  <span>
+                    <span className="block">{f.title}</span>
+                    {f.detail && <span className="mt-0.5 block text-base font-normal text-gray-700">{f.detail}</span>}
+                  </span>
                   <ChevronRight className="shrink-0" aria-hidden="true" />
                 </button>
               ))}
