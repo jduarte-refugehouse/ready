@@ -50,7 +50,7 @@ export async function POST(request: Request) {
 
   const key = request.headers.get("x-vercel-oidc-token") ?? process.env.AI_GATEWAY_API_KEY ?? process.env.VERCEL_OIDC_TOKEN
   // With no AI service, the danger words still work.
-  if (!key) return Response.json({ ok: false, screens: pick([], q) })
+  if (!key) return Response.json({ ok: false, why: "no-key", screens: pick([], q) })
 
   try {
     const res = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
@@ -67,13 +67,17 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(12000),
     })
-    if (!res.ok) return Response.json({ ok: false, screens: pick([], q) })
+    if (!res.ok) {
+      // The status only. Never log what was typed.
+      console.error("find: AI service answered", res.status)
+      return Response.json({ ok: false, why: `service-${res.status}`, screens: pick([], q) })
+    }
     const data = await res.json()
     const text: string = data?.choices?.[0]?.message?.content ?? ""
     const json = text.match(/\{[\s\S]*\}/)
     const ids = json ? JSON.parse(json[0])?.screens : []
     return Response.json({ ok: true, screens: pick(ids, q) })
   } catch {
-    return Response.json({ ok: false, screens: pick([], q) })
+    return Response.json({ ok: false, why: "error", screens: pick([], q) })
   }
 }

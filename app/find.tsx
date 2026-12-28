@@ -32,7 +32,8 @@ export function Find({ onPick, onDanger }: { onPick: (f: Found) => void; onDange
     setScreens(null)
     try {
       const res = await fetch("/api/find", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) })
-      const data = (await res.json()) as { ok: boolean; screens: Found[] }
+      const data = (await res.json()) as { ok: boolean; why?: string; screens: Found[] }
+      if (data.why) console.warn("Describe it:", data.why)
       setScreens(data.screens ?? [])
       if (!data.screens?.length) setMessage(data.ok ? FIND.none : FIND.down)
     } catch {
