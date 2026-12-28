@@ -12,7 +12,8 @@
 
 import { useEffect, useRef, useState } from "react"
 import { AlertTriangle, ArrowLeft, ArrowRight, ChevronRight, ClipboardCopy, Phone, Printer, RotateCcw, Shield } from "lucide-react"
-import { CALL_ORDER, CONTACTS, SIGNS, STRATEGY_RESULTS, TALK, TRIGGERS, TRIGGER_HELP, WALK, WALK_ALWAYS, type Item } from "../content"
+import { ResultPicker } from "../result-picker"
+import { CALL_ORDER, CONTACTS, SIGNS, TALK, TRIGGERS, TRIGGER_HELP, WALK, WALK_ALWAYS, type Item } from "../content"
 import { record } from "../events"
 
 const FOCUS = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#5E3989]"
@@ -102,26 +103,20 @@ export default function Walkthrough() {
     <li key={i.text} className="rounded-lg border border-gray-300 bg-white p-3">
       <p className="text-base text-gray-900">{i.text}</p>
       {source(i.src)}
-      <label className="mt-2 flex flex-wrap items-center gap-2 text-sm text-gray-800">
-        <span className="sr-only">Result for: {i.text}</span>
-        <select
-          className={`min-h-11 rounded border border-gray-500 bg-white px-2 text-base ${FOCUS}`}
-          value={tried[i.text] ?? ""}
-          onChange={(e) =>
+      <div className="mt-2">
+        <ResultPicker
+          name={i.text}
+          value={tried[i.text]}
+          onChange={(v) =>
             setTried((t) => {
               const next = { ...t }
-              if (e.target.value) next[i.text] = e.target.value
+              if (v) next[i.text] = v
               else delete next[i.text]
               return next
             })
           }
-        >
-          <option value="">Not tried</option>
-          {STRATEGY_RESULTS.map((r) => (
-            <option key={r}>{r}</option>
-          ))}
-        </select>
-      </label>
+        />
+      </div>
     </li>
   )
 
