@@ -5,14 +5,14 @@
 
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { BABY, RESOURCES, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, PREVENT_OPTIONS, START_OPTIONS, STEPS, TALK, TRIGGERS, TRIGGER_HELP, WALK_ALWAYS, type Item } from "../app/content"
+import { BABY, RESOURCES, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, PREVENT_OPTIONS, START, START_OPTIONS, STEPS, TALK, TRIGGERS, TRIGGER_HELP, WALK_ALWAYS, type Item } from "../app/content"
 
 const errors: string[] = []
 const fail = (m: string) => errors.push(m)
 
 // 1. Links resolve, and every screen can be reached from the start.
 const seen = new Set<string>()
-const queue = ["danger", ...PREVENT_OPTIONS.map((o) => o.to), ...START_OPTIONS.map((o) => o.to)]
+const queue = ["danger", ...START.map((o) => o.to)]
 while (queue.length) {
   const id = queue.shift() as string
   if (seen.has(id)) continue
@@ -86,7 +86,7 @@ const walk = (id: string, visited: string[]) => {
   if (s.kind === "outcome") routes++
   for (const o of s.kind === "question" ? s.options : s.next ?? []) walk(o.to, [...visited, id])
 }
-for (const s of ["danger", ...PREVENT_OPTIONS.map((o) => o.to), ...START_OPTIONS.map((o) => o.to)]) walk(s, [])
+for (const s of ["danger", ...START.map((o) => o.to)]) walk(s, [])
 
 if (errors.length) {
   console.error(errors.join("\n"))
@@ -107,8 +107,9 @@ const out: string[] = [
   "## Start",
   "",
   "- Someone is in danger right now → `danger`",
-  ...PREVENT_OPTIONS.map((o) => `- Strategies and reminders: ${o.label} → \`${o.to}\``),
-  ...START_OPTIONS.map((o) => `- ${o.label} → \`${o.to}\``),
+  ...START.map((o) => `- **${o.label}** (${o.detail}) → \`${o.to}\``),
+  ...PREVENT_OPTIONS.map((o) => `- Stay ready: ${o.label} → \`${o.to}\``),
+  ...START_OPTIONS.map((o) => `- Respond now: ${o.label} → \`${o.to}\``),
   "",
   "## On the start screen and every question screen",
   "",

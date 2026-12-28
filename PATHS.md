@@ -8,23 +8,25 @@ A name in brackets means the line shows only for that package.
 ## Start
 
 - Someone is in danger right now → `danger`
-- Strategies and reminders: Build connection every day → `tbriConnect`
-- Strategies and reminders: A hard moment is coming → `tbriPrepare`
-- Strategies and reminders: I see it building → `level12`
-- Strategies and reminders: The child will not do what I ask → `tbriCorrect`
-- Strategies and reminders: After a hard moment → `tbriRepair`
-- Strategies and reminders: I am worn down myself → `tbriCaregiver`
-- Medical → `medical`
-- Behavior → `behavior`
-- Suicide, self-harm or mental health → `mental`
-- Alcohol or drugs → `substance`
-- The child is leaving, or says they will run → `leaving`
-- Missing or ran away → `missing`
-- Abuse, neglect or trafficking → `harm`
-- Police, an arrest or a ticket → `police`
-- The home is not safe → `home`
-- Not sure what this is → `unsure`
-- A restraint was used → `restraint`
+- **Stay ready** (Strategies and planning, for any day) → `stayReady`
+- **Respond now** (Something is happening now) → `respondNow`
+- Stay ready: Build connection every day → `tbriConnect`
+- Stay ready: A hard moment is coming → `tbriPrepare`
+- Stay ready: I see it building → `level12`
+- Stay ready: The child will not do what I ask → `tbriCorrect`
+- Stay ready: After a hard moment → `tbriRepair`
+- Stay ready: I am worn down myself → `tbriCaregiver`
+- Respond now: Medical → `medical`
+- Respond now: Behavior → `behavior`
+- Respond now: Suicide, self-harm or mental health → `mental`
+- Respond now: Alcohol or drugs → `substance`
+- Respond now: The child is leaving, or says they will run → `leaving`
+- Respond now: Missing or ran away → `missing`
+- Respond now: Abuse, neglect or trafficking → `harm`
+- Respond now: Police, an arrest or a ticket → `police`
+- Respond now: The home is not safe → `home`
+- Respond now: Not sure what this is → `unsure`
+- Respond now: A restraint was used → `restraint`
 
 ## On the start screen and every question screen
 
@@ -49,6 +51,33 @@ Refuge House staff: if you are helping a caregiver by phone, read each question 
   _FC-SIR-01.1, Mandatory Direct Reporting_
 - Poison Help: 1-800-222-1222  
   _National Capital Poison Center, Get Help for a Poisoning_
+
+## `stayReady`: Stay ready
+
+For any day. You do not need a crisis to use this.
+
+- [ ] Build connection every day (Small things that make hard moments rarer) → `tbriConnect`
+- [ ] A hard moment is coming (A visit, court, an appointment, a change, bedtime, a known trigger) → `tbriPrepare`
+- [ ] I see it building (Early signs. Nothing is wrong yet) → `level12`
+- [ ] The child will not do what I ask (Refusing, arguing or pushing limits. No one is in danger) → `tbriCorrect`
+- [ ] After a hard moment (Repairing, and planning for next time) → `tbriRepair`
+- [ ] I am worn down myself (Reminders for the caregiver) → `tbriCaregiver`
+
+## `respondNow`: Respond now
+
+What is happening? If you are not sure, pick the more serious one.
+
+- [ ] Medical (Injury, illness, seizure, medicine question) → `medical`
+- [ ] Behavior (Child is upset, escalating, or aggressive) → `behavior`
+- [ ] Suicide, self-harm or mental health (Wanting to die, self-harm, seeing or hearing things, panic) → `mental`
+- [ ] Alcohol or drugs (Overdose, withdrawal, intoxication, relapse) → `substance`
+- [ ] The child is leaving, or says they will run (Heading for the door, packing, or threatening to go) → `leaving`
+- [ ] Missing or ran away (Child is not where they should be) → `missing`
+- [ ] Abuse, neglect or trafficking (Something you saw, heard, or were told) → `harm`
+- [ ] Police, an arrest or a ticket (Police came to the home, or a child was arrested, charged or ticketed) → `police`
+- [ ] The home is not safe (Fire, flood, storm damage, other hazard) → `home`
+- [ ] Not sure what this is (Something is wrong and you cannot tell what) → `unsure`
+- [ ] A restraint was used (What must happen next) → `restraint`
 
 ## `danger`: Call 911 now
 

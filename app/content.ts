@@ -178,6 +178,8 @@ export interface Question {
   /** Shown closed: signs that need prompt care but not always an ambulance. */
   soonSigns?: { heading: string; items: Item[] }
   notes?: Item[]
+  /** Lead the choices with the guided walkthrough. */
+  walk?: boolean
   options: Option[]
 }
 
@@ -435,7 +437,21 @@ export const START_OPTIONS: Option[] = [
   { label: "A restraint was used", detail: "What must happen next", to: "restraint", tone: "plain" },
 ]
 
+/** The start screen is one decision. The danger button and the 911 bar sit above it. */
+export const START: Option[] = [
+  { label: "Stay ready", detail: "Strategies and planning, for any day", to: "stayReady", tone: "green" },
+  { label: "Respond now", detail: "Something is happening now", to: "respondNow", tone: "orange" },
+]
+
 export const STEPS: Record<string, Step> = {
+  // ---- The two halves ---------------------------------------------------------
+  stayReady: { kind: "question", title: "Stay ready", intro: PREVENT.intro, walk: true, options: PREVENT_OPTIONS },
+  respondNow: {
+    kind: "question",
+    title: "Respond now",
+    intro: "What is happening? If you are not sure, pick the more serious one.",
+    options: START_OPTIONS,
+  },
   // ---- Danger now -----------------------------------------------------------
   danger: {
     kind: "outcome",
