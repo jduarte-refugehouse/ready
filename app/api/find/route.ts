@@ -61,6 +61,8 @@ export async function POST(request: Request) {
         model: MODEL,
         max_tokens: 80,
         temperature: 0,
+        // Only providers that agree to keep nothing. Do not remove without Jeannie's decision.
+        providerOptions: { gateway: { zeroDataRetention: true } },
         messages: [
           { role: "system", content: SYSTEM + catalog() },
           { role: "user", content: `What is happening, in the caregiver's words:\n"""${q}"""` },
