@@ -69,7 +69,8 @@ export async function POST(request: Request) {
     })
     if (!res.ok) {
       // The status only. Never log what was typed.
-      console.error("find: AI service answered", res.status)
+      const reason = await res.text().catch(() => "")
+      console.error("find: AI service answered", res.status, reason.slice(0, 300))
       return Response.json({ ok: false, why: `service-${res.status}`, screens: pick([], q) })
     }
     const data = await res.json()
