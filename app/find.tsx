@@ -5,13 +5,14 @@
 import { useState } from "react"
 import { ChevronRight, Search } from "lucide-react"
 import type { Found } from "./find-catalog"
+import { scrub } from "./scrub"
 
 const FOCUS = "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#5E3989]"
 
 export const FIND = {
   open: "Not sure where to go? Describe it",
   label: "What is happening, in a few words",
-  rule: "Do not type a child's real name. A made-up name is fine. Leave out birth dates, addresses and schools.",
+  rule: "Leave out real names. Names, phone numbers, dates and addresses are taken out before this is sent, but that cannot catch everything.",
   notice: "This box uses an AI service only to point you to a screen. What you type is sent to that service to do that. Refuge House does not keep it. Every step you will read was written in advance.",
   button: "Find the screen",
   none: "No screen was found for that. Choose Stay ready or Respond now, or talk to a person.",
@@ -31,7 +32,7 @@ export function Find({ onPick, onDanger }: { onPick: (f: Found) => void; onDange
     setMessage("")
     setScreens(null)
     try {
-      const res = await fetch("/api/find", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) })
+      const res = await fetch("/api/find", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: scrub(q) }) })
       const data = (await res.json()) as { ok: boolean; why?: string; screens: Found[] }
       if (data.why) console.warn("Describe it:", data.why)
       setScreens(data.screens ?? [])
@@ -58,7 +59,7 @@ export function Find({ onPick, onDanger }: { onPick: (f: Found) => void; onDange
         <label htmlFor="find-q" className="block text-base font-semibold text-gray-900">
           {FIND.label}
         </label>
-        <p id="find-rule" className="rounded border-l-4 border-red-700 bg-red-50 p-3 text-base font-semibold text-gray-900">
+        <p id="find-rule" className="text-base text-gray-800">
           {FIND.rule}
         </p>
         <textarea
