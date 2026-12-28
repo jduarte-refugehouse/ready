@@ -149,6 +149,106 @@ out.push("## Guided walkthrough (/walk)", "", "**Always shown on the Try this st
 for (const trigger of TRIGGERS) out.push(`**If ticked: ${trigger}**`, "", ...lines(TRIGGER_HELP[trigger] ?? []), "")
 writeFileSync(join(__dirname, "../PATHS.md"), out.join("\n"))
 
+// 6. The knowbase reference: what Everest and staff are told about this tool.
+// It names each pathway, its screen link and the documents it follows. It does not
+// repeat the steps, so there is one place the steps are written: this tool.
+const SITE = "https://ready.refugehouse.org"
+const [READY, RESPOND] = START as [(typeof START)[number], (typeof START)[number]]
+const docsOf = (items: Item[]) => {
+  const seen: string[] = []
+  for (const i of items)
+    for (const part of i.src.split(";")) {
+      let d = part.trim().replace(/\s*[,§(].*$/, "").trim()
+      d = d.replace(/\s+(p\.\s*\d+.*|\d[A-Z]?-\d+.*|Module.*)$/, "")
+      if (/^TAC\b/.test(d)) d = "26 TAC Chapter 749"
+      if (d && !seen.includes(d)) seen.push(d)
+    }
+  return seen
+}
+const itemsOf = (id: string): Item[] => {
+  const s = STEPS[id]
+  if (!s) return []
+  return s.kind === "question"
+    ? [...(s.notes ?? []), ...(s.signs?.items ?? []), ...(s.moreSigns?.items ?? []), ...(s.soonSigns?.items ?? [])]
+    : [...(s.first?.items ?? []), ...s.now, ...s.after, ...s.staff]
+}
+const row = (label: string, id: string) =>
+  `| ${label.replace(/\|/g, "/")} | ${STEPS[id]?.title ?? ""} | ${SITE}/?go=${id} | ${docsOf(itemsOf(id)).join("; ") || "asks a question; see the screens it leads to"} |`
+const kb: string[] = [
+  "---",
+  "access: staff",
+  'title: "Crisis Prevention and Decision Tool: reference"',
+  "status: active",
+  "generated:",
+  '  from: "jduarte-refugehouse/ready, scripts/check.ts"',
+  '  note: "Generated from the tool. Do not edit by hand. Regenerate in the tool repository and copy the new file here."',
+  "---",
+  "",
+  "# Crisis Prevention and Decision Tool: reference",
+  "",
+  "**Status: preview. The tool is built and is not yet in use.** Say so when you mention it. This line changes only on Jeannie Duarte's word.",
+  "",
+  "## What it is",
+  "",
+  `A tool for Refuge House foster parents and staff, at ${SITE}. It is available to caregivers and staff. No policy or procedure requires its use.`,
+  "",
+  `- **${READY.label}**: ${(READY.detail ?? "").toLowerCase()}. Reminders and a guided walkthrough (${SITE}/walk).`,
+  `- **${RESPOND.label}**: fixed steps for when something is happening.`,
+  `- A printable sheet for a caregiver's own tracking (${SITE}/sheet). It is not an incident report.`,
+  "",
+  `It follows ${FOLLOWS.procedure}, last updated ${FOLLOWS.updated}, effective ${FOLLOWS.effective}. Every step in it is written in advance and names its source. It holds no information about any child.`,
+  "",
+  "## How to refer to it (Everest and staff)",
+  "",
+  "- **A life may be in danger: 911 first.** Never send a person to the tool before 911.",
+  `- **A person is always reachable.** No one must use the tool before calling. The call order is ${CALL_ORDER.map((c) => c.role).join(", then ")}.`,
+  "- **Point; do not paraphrase.** For something happening now, give the link to the screen below, or tell the person to call. Do not restate the tool's steps in your own words. The policies and procedures remain the authority; the tool presents them.",
+  "- **When unsure between two pathways, give the more urgent one.**",
+  "- **No child information.** Do not put a child's name in a link or a question about the tool.",
+  "",
+  "## Pathways",
+  "",
+  "A link opens that screen directly. \"Follows\" lists the documents named as sources on that screen.",
+  "",
+  "### Danger",
+  "",
+  "| Choice | Screen | Link | Follows |",
+  "| :-- | :-- | :-- | :-- |",
+  row("Someone is in danger right now", "danger"),
+  "",
+  `### ${READY.label}`,
+  "",
+  "| Choice | Screen | Link | Follows |",
+  "| :-- | :-- | :-- | :-- |",
+  ...PREVENT_OPTIONS.map((o) => row(o.label, o.to)),
+  "",
+  `### ${RESPOND.label}`,
+  "",
+  "| Choice | Screen | Link | Follows |",
+  "| :-- | :-- | :-- | :-- |",
+  ...START_OPTIONS.map((o) => row(o.label, o.to)),
+  "",
+  "### Every other screen",
+  "",
+  "Reached from the choices above.",
+  "",
+  "| Reached by | Screen | Link | Follows |",
+  "| :-- | :-- | :-- | :-- |",
+  ...Object.keys(STEPS)
+    .filter((id) => !["danger", "stayReady", "respondNow"].includes(id) && ![...PREVENT_OPTIONS, ...START_OPTIONS].some((o) => o.to === id))
+    .map((id) => {
+      const from = Object.values(STEPS).flatMap((st) => (st && st.kind === "question" ? st.options : st?.kind === "outcome" ? st.next ?? [] : [])).filter((o) => o.to === id).map((o) => o.label)
+      return row([...new Set(from)].slice(0, 2).join(" / ") || "another screen", id)
+    }),
+  "",
+  "## Keeping this current",
+  "",
+  "- The knowbase documents the tool follows carry an `onRevision` trigger naming it. When one is revised, the tool is checked before the revision is adopted.",
+  "- When the tool changes, this file is regenerated and copied here. The tool's automatic check fails if the two differ in the tool repository.",
+  "",
+]
+writeFileSync(join(process.cwd(), "KNOWBASE.md"), kb.join("\n"))
+
 const outcomes = Object.values(STEPS).filter((s) => s.kind === "outcome").length
 const allSrc: string[] = []
 for (const st of Object.values(STEPS) as any[]) for (const k of ["now", "after", "staff", "notes"]) for (const i of (st[k] ?? []) as Item[]) allSrc.push(i.src)
