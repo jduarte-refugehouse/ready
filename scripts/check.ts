@@ -5,7 +5,7 @@
 
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { BABY, RESOURCES, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, PREVENT_OPTIONS, START_OPTIONS, STEPS, TALK, type Item } from "../app/content"
+import { BABY, RESOURCES, CALL_ORDER, CONTACTS, FOLLOWS, HOLDS, PACKAGES, PREVENT_OPTIONS, START_OPTIONS, STEPS, TALK, TRIGGERS, TRIGGER_HELP, WALK_ALWAYS, type Item } from "../app/content"
 
 const errors: string[] = []
 const fail = (m: string) => errors.push(m)
@@ -50,6 +50,15 @@ for (const [id, s] of Object.entries(STEPS)) {
   }
 }
 checkItems("holds", HOLDS)
+
+// 2b. The guided walkthrough: every possible cause has something to try, and every line is sourced.
+checkItems("walk/always", WALK_ALWAYS)
+for (const trigger of TRIGGERS) {
+  const help = TRIGGER_HELP[trigger]
+  if (!help?.length) fail(`walk: no suggestion for the cause "${trigger}"`)
+  else checkItems(`walk/${trigger}`, help)
+}
+for (const key of Object.keys(TRIGGER_HELP)) if (!TRIGGERS.includes(key)) fail(`walk: suggestion for an unknown cause "${key}"`)
 
 // 3. Package rules that must hold on every crisis screen.
 const has = (items: Item[], p: string, re: RegExp) => items.some((i) => (!i.only || i.only.includes(p as never)) && re.test(i.text))
@@ -128,6 +137,8 @@ for (const [id, s] of Object.entries(STEPS)) {
   }
 }
 out.push("", "## Rules for a physical hold", "", ...lines(HOLDS), "")
+out.push("## Guided walkthrough (/walk)", "", "**Always shown on the Try this step**", "", ...lines(WALK_ALWAYS), "")
+for (const trigger of TRIGGERS) out.push(`**If ticked: ${trigger}**`, "", ...lines(TRIGGER_HELP[trigger] ?? []), "")
 writeFileSync(join(__dirname, "../PATHS.md"), out.join("\n"))
 
 const outcomes = Object.values(STEPS).filter((s) => s.kind === "outcome").length

@@ -12,6 +12,7 @@ The **Crisis Prevention and Decision Tool** for Refuge House foster parents and 
 | `app/page.tsx` | How the screens are drawn |
 | `app/events.ts` | The usage-event hook. Switched off: it records nothing and sends nothing |
 | `app/sheet/page.tsx` | The printable blank tracking sheet, at `/sheet` |
+| `app/walk/page.tsx` | The guided walkthrough, at `/walk`: notice, look behind it, try, note |
 | `scripts/check.ts` | The checker. Walks every path and rewrites `PATHS.md` |
 | `PATHS.md` | Generated reading copy of every screen. Do not edit by hand |
 | `public/sw.js` | Keeps the tool usable with a weak or lost signal once opened |

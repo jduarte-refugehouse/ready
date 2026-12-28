@@ -21,6 +21,7 @@ import {
   TALK,
   TIPS,
   TRIGGERS,
+  WALK,
   type ContactId,
   type Item,
   type Option,
@@ -598,6 +599,16 @@ export default function CrisisDecisionTool() {
                   {PREVENT.title}
                 </h2>
                 <p className="mb-3 mt-1 text-base text-gray-800">{PREVENT.intro}</p>
+                <a
+                  href="/walk"
+                  className={`mb-3 flex w-full items-center justify-between gap-3 rounded-lg bg-[#5E3989] p-4 text-left text-white hover:bg-[#4c2e70] ${FOCUS}`}
+                >
+                  <span>
+                    <span className="block text-xl font-bold">{WALK.label}</span>
+                    <span className="mt-0.5 block text-base">{WALK.detail}</span>
+                  </span>
+                  <ChevronRight className="shrink-0" aria-hidden="true" />
+                </a>
                 <div className="grid gap-3 md:grid-cols-2">{PREVENT_OPTIONS.map(optionButton)}</div>
               </section>
 

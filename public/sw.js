@@ -12,8 +12,11 @@
 // - Anything from another site (the outside "More information" pages) is left
 //   alone.
 
-const CACHE = "ready-v1"
-const PAGES = ["/", "/sheet"]
+const CACHE = "ready-v2"
+const PAGES = ["/", "/sheet", "/walk"]
+
+// A page is stored under its own path; anything else is the tool itself.
+const pageKey = (pathname) => (PAGES.includes(pathname) ? pathname : "/")
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -65,12 +68,11 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response.ok) {
             const copy = response.clone()
-            const key = url.pathname === "/sheet" ? "/sheet" : "/"
-            caches.open(CACHE).then((cache) => cache.put(key, copy))
+            caches.open(CACHE).then((cache) => cache.put(pageKey(url.pathname), copy))
           }
           return response
         })
-        .catch(() => caches.match(url.pathname === "/sheet" ? "/sheet" : "/")),
+        .catch(() => caches.match(pageKey(url.pathname))),
     )
   }
 })

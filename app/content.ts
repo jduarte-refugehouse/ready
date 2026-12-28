@@ -1720,6 +1720,77 @@ export const STRATEGY_RESULTS = ["Helped", "No change", "Made it worse"] as cons
 export const TRIGGERS = ["Sensory overload", "Transition or change", "Hunger, tired, sick or in pain", "Fear", "Loss of control", "Trauma reminder or anniversary", "Conflict with another child", "Limit or correction", "Visit, court or phone call"]
 export const SIGNS = ["Breathing changed", "Face changed", "Body tense", "Voice changed", "Pulled away", "More stimming", "Avoided eye contact"]
 
+// ---------------------------------------------------------------------------
+// The guided walkthrough (/walk): notice, look behind it, try, note.
+// Every suggestion is fixed here in advance and carries its source. What the
+// caregiver ticks decides which of these lines show; nothing is generated.
+// Jeannie, 12/28/2026: the notes content "seems buried"; she asked for "some
+// kind of wizard or guided walkthrough."
+// ---------------------------------------------------------------------------
+
+export const WALK = {
+  label: "Walk me through it",
+  detail: "A few questions, then what to try. It ends with notes you can keep.",
+  title: "Guided walkthrough",
+  safety: "Is anyone in danger right now?",
+  notice: "What are you noticing?",
+  noticeHelp: "Tick anything you see. Small changes count.",
+  behind: "What may be behind it?",
+  behindHelp: "Your best guess is enough. Tick more than one if you are not sure.",
+  level: "Where is the child right now?",
+  tryTitle: "Try this",
+  tryHelp: "These fit what you ticked. Mark what you tried and whether it helped.",
+  notesTitle: "Your notes",
+  notesHelp: "Nothing you enter is saved or sent. Copy or print it before you close this page. Leave out names.",
+}
+
+/** Shown on the "Try this" step whatever was ticked. */
+export const WALK_ALWAYS: Item[] = [
+  STEADY,
+  { text: "Connect before you correct: get close, get on the child's level, and use a warm voice.", src: "TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1" },
+  SEE_ASK,
+]
+
+/** What to try for each possible cause. The keys are the entries of TRIGGERS. */
+export const TRIGGER_HELP: Record<string, Item[]> = {
+  "Sensory overload": [
+    { text: "Cut the noise, the light and the crowding. Say less.", src: "TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1" },
+    { text: "Offer something to hold, some movement, or a quiet spot.", src: "TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1" },
+  ],
+  "Transition or change": [
+    { text: "Say what is coming, and when. Then give a second warning.", src: "TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1" },
+    { text: "Keep the rest of the routine the same.", src: "TBRI Training Curriculum, Empowering Principles" },
+  ],
+  "Hunger, tired, sick or in pain": [
+    { text: "Offer food and water now, and let the child rest.", src: "TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1" },
+    { text: "Look for pain or illness. If the child seems sick or hurt, go to the Medical choice.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
+  ],
+  Fear: [
+    { text: "Make what happens next predictable. Say it in a calm voice.", src: "TBRI Training Curriculum, Empowering Principles" },
+    { text: "Give room. Do not corner the child.", src: "FC-04.1 §2.1; Crisis Training Curriculum, Module 1" },
+  ],
+  "Loss of control": [
+    { text: "Offer two choices you can live with, so the child has a say.", src: "TBRI Training Curriculum, Correcting Principles; Crisis Training Curriculum, Module 1" },
+    { text: "Listen before you direct, and look for a compromise.", src: "TBRI Training Curriculum, Correcting Principles" },
+  ],
+  "Trauma reminder or anniversary": [
+    { text: "Stay close and keep your voice soft. The child may not know why this is hard.", src: "TBRI Training Curriculum, Connecting Principles" },
+    { text: "Tell the Case Specialist. A known date or reminder belongs in the child's plan.", src: "FC-04.1 §1.2" },
+  ],
+  "Conflict with another child": [
+    { text: "Move the children apart, calmly, and keep both in sight.", src: "FC-04.1 §3.2; TAC §749.955(b)(2)" },
+    { text: "Connect with each child before you sort out what happened.", src: "TBRI Training Curriculum, Connecting Principles" },
+  ],
+  "Limit or correction": [
+    { text: "Check the need first. Then offer a compromise or a re-do.", src: "TBRI Training Curriculum, Correcting Principles" },
+    { text: "Correct the behavior, not the child. When it is done, it is done.", src: "TBRI Training Curriculum, Correcting Principles" },
+  ],
+  "Visit, court or phone call": [
+    { text: "Stay near and listen. Do not press for details.", src: "TBRI Training Curriculum, Connecting Principles" },
+    { text: "Tell the Case Specialist how the child was before and after.", src: "FC-04.1 §1.2, §7.1" },
+  ],
+}
+
 export const TIPS: { title: string; items: string[] }[] = [
   { title: "When the child is angry", items: ["Look for the fear or the loss of control underneath", "Take it seriously. Do not argue the facts", "Follow their lead before you try to lead"] },
   { title: "When the child is afraid", items: ["Make what happens next predictable", "Use a calm, reassuring voice", "Do not corner them"] },

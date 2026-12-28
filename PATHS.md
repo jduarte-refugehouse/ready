@@ -2072,3 +2072,77 @@ Call: Refuge House, STAR Health Behavioral Health Crisis Line, Emergency service
   _Refuge House decision, 12/28/2026; FC-16.06 revision pending_
 - Touch can make overload worse. Clear the space around the child instead when you can, and call the Case Specialist sooner. **[IDD/Autism]**  
   _Crisis Training Curriculum 2B-4_
+
+## Guided walkthrough (/walk)
+
+**Always shown on the Try this step**
+
+- Steady yourself first: slow your breathing and lower your voice. A calm adult is what calms a child.  
+  _Crisis Training Curriculum, Module 1; FC-04.1 §2.1_
+- Connect before you correct: get close, get on the child's level, and use a warm voice.  
+  _TBRI Training Curriculum, Connecting Principles; Crisis Training Curriculum, Module 1_
+- Say what you see and ask what they are feeling: "You got quiet. Are you worried?" Ask what it is about, not why. Say it back to check you understood.  
+  _Crisis Training Curriculum, Module 1; FC-16.06, Training_
+
+**If ticked: Sensory overload**
+
+- Cut the noise, the light and the crowding. Say less.  
+  _TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1_
+- Offer something to hold, some movement, or a quiet spot.  
+  _TBRI Training Curriculum, Empowering Principles; FC-04.1 §2.1_
+
+**If ticked: Transition or change**
+
+- Say what is coming, and when. Then give a second warning.  
+  _TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1_
+- Keep the rest of the routine the same.  
+  _TBRI Training Curriculum, Empowering Principles_
+
+**If ticked: Hunger, tired, sick or in pain**
+
+- Offer food and water now, and let the child rest.  
+  _TBRI Training Curriculum, Empowering Principles; Crisis Training Curriculum, Module 1_
+- Look for pain or illness. If the child seems sick or hurt, go to the Medical choice.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+
+**If ticked: Fear**
+
+- Make what happens next predictable. Say it in a calm voice.  
+  _TBRI Training Curriculum, Empowering Principles_
+- Give room. Do not corner the child.  
+  _FC-04.1 §2.1; Crisis Training Curriculum, Module 1_
+
+**If ticked: Loss of control**
+
+- Offer two choices you can live with, so the child has a say.  
+  _TBRI Training Curriculum, Correcting Principles; Crisis Training Curriculum, Module 1_
+- Listen before you direct, and look for a compromise.  
+  _TBRI Training Curriculum, Correcting Principles_
+
+**If ticked: Trauma reminder or anniversary**
+
+- Stay close and keep your voice soft. The child may not know why this is hard.  
+  _TBRI Training Curriculum, Connecting Principles_
+- Tell the Case Specialist. A known date or reminder belongs in the child's plan.  
+  _FC-04.1 §1.2_
+
+**If ticked: Conflict with another child**
+
+- Move the children apart, calmly, and keep both in sight.  
+  _FC-04.1 §3.2; TAC §749.955(b)(2)_
+- Connect with each child before you sort out what happened.  
+  _TBRI Training Curriculum, Connecting Principles_
+
+**If ticked: Limit or correction**
+
+- Check the need first. Then offer a compromise or a re-do.  
+  _TBRI Training Curriculum, Correcting Principles_
+- Correct the behavior, not the child. When it is done, it is done.  
+  _TBRI Training Curriculum, Correcting Principles_
+
+**If ticked: Visit, court or phone call**
+
+- Stay near and listen. Do not press for details.  
+  _TBRI Training Curriculum, Connecting Principles_
+- Tell the Case Specialist how the child was before and after.  
+  _FC-04.1 §1.2, §7.1_
