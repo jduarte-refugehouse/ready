@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: PATHS.md is current
-        run: git diff --exit-code -- PATHS.md
+      - name: PATHS.md and KNOWBASE.md are current
+        run: git diff --exit-code -- PATHS.md KNOWBASE.md
       - run: npm run typecheck
       - run: npm run build

@@ -29,11 +29,13 @@ The tool's steps come from Refuge House policies and procedures in the knowbase 
 
 The footer shows the procedure the tool follows and its dates (`FOLLOWS` in `content.ts`). Keep it accurate.
 
+`KNOWBASE.md` is what the knowbase, and so Everest, is told about this tool: each pathway, its link and the documents it follows, never the steps themselves. The checker regenerates it. When it changes, copy it to the knowbase as `guides/Crisis Prevention and Decision Tool - Reference.md`, on Jeannie's yes.
+
 ## How a change is made
 
 1. Branch from `main`.
 2. Edit `app/content.ts` for words and paths; `app/page.tsx` for how they are drawn.
-3. Run `npm run check`, `npm run typecheck` and `npm run build`. The checker rewrites `PATHS.md`; commit it.
+3. Run `npm run check`, `npm run typecheck` and `npm run build`. The checker rewrites `PATHS.md` and `KNOWBASE.md`; commit both.
 4. Open a pull request. Vercel gives it its own preview address for Jeannie to walk through.
 5. **Merge only on Jeannie's yes.** `main` is production.
 6. Report what was checked and what was not. Do not say a screen was viewed if it was only built.
