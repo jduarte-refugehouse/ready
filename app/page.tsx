@@ -28,6 +28,7 @@ import {
   type Tone,
 } from "./content"
 import { ResultPicker } from "./result-picker"
+import { Find } from "./find"
 import { record } from "./events"
 
 // Full class names, never built from strings: Tailwind drops classes it cannot see.
@@ -634,6 +635,11 @@ export default function CrisisDecisionTool() {
 
               {talkPanel()}
 
+              <Find
+                onPick={(f) => go({ label: "Found by describing it", to: f.id, tone: f.tone })}
+                onDanger={() => go({ label: "Someone is in danger right now", to: "danger", tone: "red" })}
+              />
+
               {childPanel()}
 
               <details className="group rounded-lg border border-gray-300 p-4">
@@ -733,7 +739,7 @@ export default function CrisisDecisionTool() {
           <input type="checkbox" className={`h-5 w-5 accent-[#5E3989] ${FOCUS}`} checked={showSources} onChange={(e) => setShowSources(e.target.checked)} />
           Show the source of each instruction
         </label>
-        <p>Every step is fixed in advance. No AI makes decisions in this tool.</p>
+        <p>Every step is fixed in advance. No AI makes decisions in this tool. The "Describe it" box uses AI only to point to a screen.</p>
         <p>TBRI® is a registered trademark of the Karyn Purvis Institute of Child Development at Texas Christian University.</p>
         <p className="italic">&quot;A home is in the heart of every child.&quot;</p>
         <p>
