@@ -1,0 +1,27 @@
+name: check
+
+# Runs on every proposed change and on main: the tool's own checker, a strict
+# type check, and a build. PATHS.md must match what the checker generates.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: PATHS.md is current
+        run: git diff --exit-code -- PATHS.md
+      - run: npm run typecheck
+      - run: npm run build
