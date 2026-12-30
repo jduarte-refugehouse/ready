@@ -152,7 +152,7 @@ export default function Walkthrough() {
   return (
     <div className="min-h-screen bg-gray-50 pb-10 text-gray-900">
       <div role="note" className="bg-gray-900 px-4 py-3 text-center text-sm text-white">
-        <strong>Preview.</strong> This tool is in testing and is not yet in use. Do not enter a child&apos;s name or other identifying details.
+        <strong>DEMONSTRATION MODE</strong>
       </div>
 
       <header className="bg-gradient-to-br from-[#5E3989] to-[#A90533] px-4 py-2 text-white sm:py-5">
