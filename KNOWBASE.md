@@ -19,7 +19,7 @@ A tool for Refuge House foster parents and staff, at https://ready.refugehouse.o
 - **Respond now**: fixed steps for when something is happening.
 - A printable sheet for a caregiver's own tracking (https://ready.refugehouse.org/sheet). It is not an incident report.
 
-It follows FC-04.1 Crisis Management Procedure, last updated 12/28/2026, effective 12/31/2026. Every step in it is written in advance and names its source. It holds no information about any child.
+It follows FC-04.1 Crisis Management Procedure, last updated 12/29/2026, effective 12/31/2026. Every step in it is written in advance and names its source. It holds no information about any child.
 
 ## How to refer to it (Everest and staff)
 
